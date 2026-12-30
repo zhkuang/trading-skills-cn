@@ -1,0 +1,103 @@
+{
+  "products": {
+    "515170.SH": {
+      "industry": "食品饮料",
+      "index": "中证细分食品饮料产业主题指数",
+      "type": "domestic_equity_etf",
+      "t_plus": 1,
+      "list_date": "20210113",
+      "status": "listed",
+      "known_on": "20250530",
+      "coverage": "proxy",
+      "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-05-30/515170_20250530_KMU4.pdf"
+    },
+    "512720.SH": {
+      "industry": "计算机",
+      "index": "中证计算机主题指数",
+      "type": "domestic_equity_etf",
+      "t_plus": 1,
+      "list_date": "20190816",
+      "status": "listed",
+      "known_on": "20260831",
+      "coverage": "proxy",
+      "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-08-31/512720_20260831_LMC0.pdf"
+    },
+    "516110.SH": {
+      "industry": "汽车",
+      "index": "中证800汽车与零部件指数",
+      "type": "domestic_equity_etf",
+      "t_plus": 1,
+      "list_date": "20210507",
+      "status": "listed",
+      "known_on": "20230524",
+      "coverage": "proxy",
+      "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2023-05-24/516110_20230524_QE2R.pdf"
+    },
+    "159996.SZ": {
+      "industry": "家用电器",
+      "index": "中证全指家用电器指数",
+      "type": "domestic_equity_etf",
+      "t_plus": 1,
+      "list_date": "20200316",
+      "status": "listed",
+      "known_on": "20260831",
+      "coverage": "proxy",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225528089.PDF"
+    },
+    "512200.SH": {
+      "industry": "房地产",
+      "index": "中证全指房地产指数",
+      "type": "domestic_equity_etf",
+      "t_plus": 1,
+      "list_date": "20170925",
+      "status": "listed",
+      "known_on": "20260612",
+      "coverage": "proxy",
+      "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-06-12/512200_20260612_OUNV.pdf"
+    }
+  },
+  "themes": [
+    {
+      "name": "中证细分食品饮料产业主题篮子",
+      "industry": "食品饮料",
+      "basket": "515170.SH",
+      "known_on": "20250530",
+      "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-05-30/515170_20250530_KMU4.pdf"
+    },
+    {
+      "name": "中证计算机主题篮子",
+      "industry": "计算机",
+      "basket": "512720.SH",
+      "known_on": "20260831",
+      "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-08-31/512720_20260831_LMC0.pdf"
+    },
+    {
+      "name": "中证800汽车与零部件篮子",
+      "industry": "汽车",
+      "basket": "516110.SH",
+      "known_on": "20230524",
+      "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2023-05-24/516110_20230524_QE2R.pdf"
+    },
+    {
+      "name": "中证全指家用电器篮子",
+      "industry": "家用电器",
+      "basket": "159996.SZ",
+      "known_on": "20260831",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-08-31/1225528089.PDF"
+    },
+    {
+      "name": "中证全指房地产篮子",
+      "industry": "房地产",
+      "basket": "512200.SH",
+      "known_on": "20260612",
+      "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-06-12/512200_20260612_OUNV.pdf"
+    },
+    {
+      "name": "县域水体治理项目",
+      "industry": "环保",
+      "known_on": "20261226",
+      "source": "https://tv.cctv.com/2026/12/26/VIDEZ3nVPjEQvjveB7KYlFAq261226.shtml",
+      "members": []
+    }
+  ]
+}

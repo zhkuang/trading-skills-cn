@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行业研究 · 十二期复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#203439;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,94%);margin:32px auto}header,nav,.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+small,b,label{color:#17645e;font-weight:650}small{letter-spacing:.12em}h1{font-size:clamp(25px,3vw,35px);margin:4px 0}h2{margin:0 0 8px;font-size:20px}
+nav{margin:20px 0;gap:6px}button{font:inherit;border:1px solid #cdd8d3;padding:6px 12px;background:white;color:inherit;border-radius:7px;cursor:pointer}
+nav button{flex:1;white-space:nowrap}button:hover{border-color:#17645e}button[aria-current=true],#reveal{background:#135852;color:white}
+section,article,details{background:white;border-radius:12px;border:1px solid #dce1de;padding:18px 20px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{margin:0;min-width:0}p{margin:6px 0}p b{margin-right:9px}
+.muted,footer{color:#5b6c71;font-size:14px}summary{cursor:pointer;font-weight:600}.scroll{overflow:auto}table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap;text-align:right}
+th,td{padding:7px 10px;border-bottom:1px solid #e4eae7}td:first-child,th:first-child{text-align:left}th{color:#536c70}#result{border-top:4px solid #c59347}
+#cards{background:#eaf2ee;padding:10px 14px;border-radius:6px;font-size:14px;margin-top:12px}li{overflow-wrap:anywhere}footer{margin:18px 0}
+@media(max-width:720px){main{margin:14px auto}.grid{grid-template-columns:1fr}section,article,details{padding:14px}nav{display:grid;grid-template-columns:repeat(4,1fr)}nav button{padding:6px}}
+</style>
+<main>
+<header><div><small>中国市场研究　/　04　　2026</small><h1>看过旧案例，会改判断吗？</h1></div><button id="reveal" aria-pressed="false">查看后续表现</button></header>
+<div class="muted">先看收盘时可见的材料，再核对未来五个交易日。切换日期时会重新隐藏结果。</div>
+<nav id="dates" aria-label="观察日期"></nav>
+<section><div class="bar"><h2 id="day"></h2><b id="rule"></b></div><div id="breadth"></div><div class="scroll" id="leaders"></div>
+<p class="muted">强势天数按近五日中当天上涨且跑赢沪深 300 计算。成交占比变化与此前五日均值比较，单位为百分点。</p></section>
+<div class="grid">
+<article><small>M　/　初判</small><h2 id="m"></h2><div id="first"></div></article>
+<article><small>K　/　案例复核</small><h2 id="k"></h2><div id="second"></div><div id="cards"></div></article>
+</div>
+<section id="result" hidden><h2 id="window"></h2><div class="scroll" id="outcomes"></div>
+<p class="muted">超额为行业减沪深 300，单位为百分点。延续从观察日收盘计算，要求上涨且跑赢。最低变化取五个收盘相对次日开盘的最小值。</p>
+<h2>十二期合计</h2><div class="scroll" id="totals"></div>
+<p class="muted">每期等权。跳过按跟随基准计零，未记作成功。触线按最低变化 ≤ −3% 计。下表比较每期超额的差值。</p>
+<div class="scroll" id="gaps"></div><p id="decision"></p></section>
+<details><summary id="news"></summary><ol id="titles"></ol></details>
+<details><summary>完整行业排名</summary><div id="all" class="scroll"></div></details>
+<footer>历史公开材料重建 · 同一 AI 顺序作答 · 标题只能提供线索 · 行业指数无法证明 ETF 可成交或真实盈亏</footer>
+</main>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+const $=id=>document.getElementById(id),{audit,frames,cards}=JSON.parse($("data").textContent);
+const add=(e,tag,value)=>{const node=document.createElement(tag);if(value!=null)node.textContent=value;e.append(node);return node};
+function field(id,key,value){const p=add($(id),"p");add(p,"b",key);p.append(value)}
+function table(id,labels,rows){
+  $(id).replaceChildren();const t=add($(id),"table");
+  for(const [i,cells] of [labels,...rows].entries()){const tr=add(t,"tr");for(const cell of cells)add(tr,i?"td":"th",cell)}
+}
+const fmt=x=>x==null?"未知":(x>0?"+":"")+x.toFixed(2), date=d=>d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6);
+const labels={R:"简单规则",M:"AI 初判",K:"案例复核"};
+const states={start:"新满足",repeat:"持续满足",lost:"退出条件集",absent:"未满足"};
+function sectors(id,rows){table(id,["行业","排名","近五日","当日","强势天数","成交占比变化","状态"],
+  rows.map(r=>[r.name,r.rank,fmt(r.return_5d)+"%",fmt(r.daily_pct)+"%",r.strong_days,fmt(r.share_shift_pp),states[r.state]]))}
+function reveal(on){
+  $("result").hidden=!on;$("reveal").textContent=on?"隐藏后续表现":"查看后续表现";$("reveal").setAttribute("aria-pressed",String(on));
+  if(on)$("result").scrollIntoView({block:"start"});
+}
+$("reveal").onclick=()=>reveal($("result").hidden);
+function show(i){
+  reveal(false);document.querySelectorAll("details").forEach(d=>d.open=false);
+  Array.from($("dates").children).forEach((b,j)=>b.setAttribute("aria-current",String(i===j)));
+  const f=frames[i],r=audit.rows[i],m=r.first,k=r.review;
+  $("day").textContent=date(f.day)+"　收盘观察";$("rule").textContent="R　简单规则　"+(f.rule||"跳过");
+  $("breadth").textContent="当日上涨 "+f.up+" / 31　近五日上涨且跑赢 "+f.count+" / 31　沪深 300、中证 500、中证 1000 近五日 "+["000300.SH","000905.SH","000852.SH"].map(code=>fmt(f.benchmarks[code])+"%").join(" ｜ ");
+  sectors("leaders",f.ranking.filter(x=>x.rank<=3||[m.market,m.info,k.pick].includes(x.name)));sectors("all",f.ranking);
+  $("m").textContent=m.pick||"跳过";$("k").textContent=(k.pick||"跳过")+" · "+(r.changed?"改判":"维持");
+  for(const id of ["first","second","cards","titles"])$(id).replaceChildren();
+  field("first","市场候选",m.market||"无");field("first","信息候选",m.info?m.info+" · 线索 "+m.headline+"　"+f.headlines[m.headline-1]:"未提名");
+  field("first","判断",m.why);field("first","反证",m.against);field("first","待查",m.watch);
+  field("second","相似",k.similar);field("second","差异",k.different);field("second","理由",k.why);field("second","待查",k.watch);
+  for(const key of k.case){const c=cards.find(x=>x.id===key);field("cards",key+" · "+c.name,c.observation)}
+  $("news").textContent=date(f.news_day)+"　新闻联播线索 · "+(f.headlines.length?f.headlines.length+" 条":"未知");f.headlines.forEach(t=>add($("titles"),"li",t));
+  $("window").textContent=date(r.entry)+" 开盘 → "+date(r.end)+" 收盘";
+  table("outcomes",["候选","选用","行业涨跌","相对超额","最低变化","信号延续"],Object.entries(r.results).map(([n,x])=>
+    [n,Object.keys(labels).filter(a=>r.picks[a]===n).join(" / ")||"未选",fmt(x.open_return)+"%",fmt(x.open_excess),fmt(x.worst_close)+"%",x.continued?"是":"否"]));
+}
+frames.forEach((f,i)=>add($("dates"),"button",date(f.day).slice(5)).onclick=()=>show(i));
+table("totals",["方法","选择","跳过","平均超额","相对为正","延续","触线","跳过时规则为正"],Object.entries(labels).map(([a,n])=>{
+  const x=audit.totals[a];return [a+" "+n,x.picks,x.skips,fmt(x.mean_active),x.positive,x.continued,x.losses,x.skipped_rule_positive]}));
+table("gaps",["比较","均差","优 / 劣 / 平","前六期","后六期","剔除最大贡献日","通过检查"],audit.comparisons.map(c=>
+  [c.arm+" − "+c.base,fmt(c.mean),[c.better,c.worse,c.same].join(" / "),fmt(c.early),fmt(c.late),fmt(c.without_best),c.passes?"是":"否"]));
+$("decision").textContent="复核共改判 "+audit.changed+" 次。"+(audit.additional_test_only?"达到进一步验证条件。":"未同时通过两组对照检查。")+"本次不改变交易权限。";
+show(0);
+</script></html>

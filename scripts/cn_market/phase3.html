@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上涨之后 · 第三阶段研究</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4ee;color:#172f3c;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:30px 20px 64px}
+header,.line,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em}h2{font-size:21px}h3{font-size:16px}
+a{color:#006c62}small,.muted{font-size:13px;color:#53676e}
+section{padding:22px 24px;background:#fff;border:1px solid #d7e1dc;border-radius:14px;margin:17px 0}
+#verdict{padding:11px 14px;border-left:4px solid #167768;background:#e3f0e9;margin-top:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:18px 0 6px}
+.panel{border-top:1px solid #dde5e0;padding-top:14px}
+.track{display:flex;gap:9px;align-items:center;margin:6px 0;font-size:14px}
+.track span{flex:1;height:13px;background:#edf0f1;border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:#14766d}
+.track.alt i{background:#6979a0}
+.track b{width:65px;text-align:right}
+nav{justify-content:flex-start;gap:8px;margin:16px 0}button,select{cursor:pointer;border:1px solid #c4d1cc;background:white;border-radius:7px;color:#123b42;font:inherit;font-size:14px;padding:7px 12px}
+button[aria-pressed=true]{color:white;background:#116960;border-color:#116960}
+button:focus-visible,select:focus-visible{outline:3px solid #e4ae59}
+.label{font-size:14px;margin:14px 0 2px;font-weight:600}
+aside{background:#f4f7f4;padding:14px;border-radius:9px;margin:10px 0}
+#facts p+p{margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.stats div{border:1px solid #e2e7e5;border-radius:8px;padding:12px}strong{font-size:23px;display:block}
+.scroll{overflow:auto;margin:6px 0 10px}table{border-collapse:collapse;min-width:100%;white-space:nowrap;text-align:left}
+th,td{padding:8px 16px 8px 0;border-bottom:1px solid #e0e6e2}th{font-size:13px;color:#49616b}
+@media(max-width:740px){main{padding:16px 10px 50px}section{padding:15px}.grid{grid-template-columns:1fr;gap:15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}h2{font-size:18px}strong{font-size:20px}}
+</style>
+<main>
+<header><div><small>沪深行业研究　/　第三阶段　/　历史复核</small><h1>走强以后，还剩多少机会？</h1></div>
+<a href="review.md">完整数字与口径 ↗</a></header>
+<p id="verdict"></p>
+<section>
+<h2>多涨几天，随后更容易继续走强吗？</h2>
+<p class="muted">只比较当天首次转为满足观察条件的行业。过去 5 天，行业上涨且跑赢沪深 300 达到 3 天的归为多日组。只在两组同时出现时逐日等权。</p>
+<div class="grid" id="windows"></div>
+<p class="muted">延续要求随后 5 个交易日上涨且跑赢沪深 300。风险从次日开盘起算，检查 5 个收盘中是否曾亏损至少 3%。行业指数无法直接成交。</p>
+</section>
+<section>
+<div class="line"><h2>文件落地时，行情走到哪一步？</h2><select aria-label="切换政策案例" id="case"></select></div>
+<p class="muted" id="role"></p>
+<nav id="dates" aria-label="材料可见日"></nav>
+<aside id="facts"></aside>
+<div class="line"><h3 id="state"></h3><span class="muted" id="hint"></span></div>
+<div class="stats" id="changes"></div><p id="control" class="muted"></p>
+<p class="muted">以纳入日收盘为界比较前后各 5 个交易日，后续表现只供复盘。相邻事件的窗口可能重叠。</p>
+</section>
+<section>
+<h2>提前退出避免了多少损失，又错过了多少修复？</h2>
+<p id="entry"></p>
+<div class="scroll"><table><thead><tr><th>退出条件</th><th>触发日</th><th>模拟卖出</th><th>触发收盘至卖出</th><th>持仓净收益</th><th>净损益</th><th>相对到期组</th></tr></thead><tbody id="exits"></tbody></table></div>
+<small>10 万元、1000 份、单边 10 基点，次日开盘估算。对照情景无真实交易，不代表账户放行。</small>
+</section>
+</main>
+<script>
+const data=/*DATA*/,el=id=>document.getElementById(id),pick=el('case');
+const pct=n=>n==null?'未知':n.toFixed(2)+'%',cash=n=>n==null?'—':n.toFixed(2)+' 元',date=s=>s?s.slice(4,6)+'/'+s.slice(6):'—';
+function add(parent,tag,text,cls){
+ const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n
+}
+el('verdict').textContent=data.verdict;
+for(const [label,w] of Object.entries(data.windows)){
+ const panel=add(el('windows'),'div',null,'panel'),pair=w.paired;
+ add(panel,'h3',label+'　'+w.period[0].slice(0,4)+' 年 '+date(w.period[0])+' — '+date(w.period[1]));
+ add(panel,'small',w.days+' 个交易日 · '+w.n+' 次新触发 · '+pair.days+' 个可比日');
+ for(const [field,title] of [['rate','随后 5 日延续比例'],['loss_rate','触及 3% 损失的比例']]){
+  const t=pair[field];add(panel,'div',title,'label');
+  for(const [g,name] of [['multiple','多日组'],['few','少数日组']]){
+   const row=add(panel,'div',name,'track'+(g==='few'?' alt':''));
+   add(add(row,'span'),'i').style.width=(t[g]||0)+'%';add(row,'b',pct(t[g]));
+  }
+ }
+ add(panel,'small','次日开盘至第 5 日收盘，平均收益分别为 '+pct(pair.open_return.multiple)+' 和 '+pct(pair.open_return.few));
+}
+for(const [k,c] of Object.entries(data.cases))add(pick,'option',c.name).value=k;
+function draw(i){
+ const c=data.cases[pick.value],ev=c.events[i];
+ for(const id of ['dates','facts','changes','exits'])el(id).replaceChildren();
+ el('role').textContent=c.code+'　·　'+c.role;
+ c.events.forEach((e,j)=>{const b=add(el('dates'),'button',date(e.day)+' 纳入');b.setAttribute('aria-pressed',String(i===j));b.onclick=()=>draw(j)});
+ for(const fact of ev.facts){const p=add(el('facts'),'p');const a=add(p,'a',date(fact.published)+' 原文');a.href=fact.url;p.append('　'+fact.summary)}
+ el('state').textContent=ev.sector.name+'　·　'+data.states[ev.sector.state];
+ el('hint').textContent='此前 5 日中有 '+ev.sector.strong_days+' 天上涨且跑赢宽基';
+ for(const [k,n] of [['此前行业',ev.sector.return_5d],['此前 ETF',ev.etf_before],['随后行业',ev.outcome.return_pct],['随后 ETF',ev.etf_after]]){
+  const d=add(el('changes'),'div');add(d,'small',k);add(d,'strong',pct(n));
+ }
+ el('control').textContent='同期随后 5 日　'+Object.entries(ev.peers).map(([k,n])=>k+' '+pct(n)).join('　');
+ const t=c.trials[0];
+ el('entry').textContent='本案例只取首次合并信号，切换事件不会重设起点。'+(t.entry?date(t.entry_trigger)+' 触发，'+date(t.entry.day)+' 模拟买入。':t.status);
+ c.trials.forEach((x,j)=>{const tr=add(el('exits'),'tr');
+ for(const v of [['逻辑或到期','加行情退出','再加价格止损'][j],date(x.exit_trigger?.day),x.exit?date(x.exit.day):x.status,pct(x.execution_gap_pct),pct(x.net_pct),cash(x.pnl_cny),cash(x.difference)])add(tr,'td',v)})
+}
+pick.onchange=()=>draw(1);pick.onchange();
+</script></html>

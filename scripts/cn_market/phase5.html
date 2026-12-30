@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汽车零售 · 逐月证据回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#1a343e;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;width:94%;margin:34px auto}h1{font-size:clamp(25px,4vw,34px);margin:4px 0}h2{font-size:20px;margin:0 0 6px}
+small,b,a{color:#116b65}small{font-weight:700;letter-spacing:.12em}button,select{color:inherit;background:white;font:inherit;padding:7px 16px;border:1px solid #bfccc9;border-radius:7px;cursor:pointer}
+button[aria-pressed=true],#show{background:#145951;color:white}button:hover{border-color:#116b65}
+nav,.bar,.grid{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}nav{margin:20px 0 15px}nav button{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:16px}
+section,article{background:white;border:1px solid #dbe2df;padding:20px;border-radius:12px;margin-bottom:14px;min-width:0}
+p{margin:7px 0}b{margin-right:10px}.hint,footer{font-size:14px;color:#556b76}.hint{margin-top:10px}
+strong{display:block;font-size:29px;font-weight:650}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;text-align:right}
+th,td{border-bottom:1px solid #dfe7e4;padding:8px 9px}th:first-child,td:first-child{text-align:left}th{color:#577078}
+#notes{background:#edf6f2}#outcomes{border-top:4px solid #d59838}#stages{display:flex;gap:5px;flex-wrap:wrap}
+#links{display:flex;gap:16px;flex-wrap:wrap}#chart>div{display:grid;grid-template-columns:64px 1fr 56px;align-items:center;gap:8px;margin:7px 0}
+#chart i{display:block;height:10px;background:#1f7971;border-radius:0 5px 5px 0}#chart>div:first-child i{background:#90a4b2}
+@media(max-width:710px){main{margin:16px auto}.grid{grid-template-columns:1fr;gap:0}nav{display:grid;grid-template-columns:repeat(3,1fr)}article,section{padding:14px}button{padding:6px 10px}}
+</style>
+<main>
+<small>中国市场研究　/　05　　2025 年下半年</small>
+<h1>销量超过预估，行情走到哪一步？</h1>
+<div class="hint">按销售月份切换，依次查看当时公开的资料。国内狭义乘用车零售，单位为万辆。</div>
+<nav id="months" aria-label="销售月份"></nav>
+<section><div class="bar"><div id="stages"></div><span id="time"></span></div></section>
+<div class="grid">
+<article><h2>零售量与月内预估</h2><strong id="volume"></strong><div id="chart"></div><p id="diff"></p><p id="part"></p><div id="links"></div></article>
+<article><h2>申万汽车 · 近五日</h2><strong id="price"></strong><p id="rank"></p><p id="bench"></p><div class="hint">市场条件为行业上涨且跑赢沪深 300。月内预估来自乘联分会，市场一致预期未知。</div></article>
+</div>
+<section id="notes"></section>
+<div class="bar"><button id="show">揭晓后续五日</button><span class="hint">复盘用 · 切换月份或材料会隐藏后续结果</span></div>
+<section id="outcomes" hidden><h2>不同观察时点的后续表现</h2><div id="windows" class="scroll"></div><p id="interval"></p>
+<div class="hint">以纳入日后首个交易日开盘为起点，第五个交易日收盘为终点。超额为相对沪深 300 的百分点。最低变化比较这五个收盘与起点，三个窗口不能相加。</div>
+<h2>六期对照 · 按排名稿纳入日</h2><div class="scroll" id="summary"></div>
+<p class="hint">未满足条件按基准计零。仅反映行业及 ETF 价格变化，未扣成本。表内正超额次数只统计满足条件的月份。</p></section>
+<footer><p>516110.SH 同时覆盖整车与零部件。零售数据无法直接确认单车利润、出口或持仓受益程度。<a href="https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-07-19/516110_20250719_VNTF.pdf" target="_blank" rel="noopener">基金二季报</a></p>仅供历史研究 · 无交易权限</footer>
+</main>
+<script type="application/json" id="payload">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),{frames,audit}=JSON.parse($("payload").textContent);
+const stages=["forecast","analysis","ranking"], names=["月内预估","月度分析","销量排名"], conditions={growth:"同比增长",beat:"超过预估",market:"市场走强"};
+const date=d=>d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6), fmt=(x,unit="")=>x==null?"未知":(x>0?"+":"")+x.toFixed(2)+unit;
+function add(el,tag,text){let n=document.createElement(tag);if(text!=null)n.textContent=text;el.append(n);return n}
+function note(label,msg){const p=add($("notes"),"p");add(p,"b",label);p.append(msg)}
+function table(id,heads,rows){$(id).replaceChildren();let t=add($(id),"table");[heads,...rows].forEach((r,i)=>{let tr=add(t,"tr");r.forEach(v=>add(tr,i?"td":"th",v))})}
+let m=0,s=0;
+function draw(){
+ $("outcomes").hidden=true;$("show").textContent="揭晓后续五日";
+ for(let [id,i] of [["months",m],["stages",s]])Array.from($(id).children).forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+ let f=frames[m][stages[s]],r=audit.rows[m],d=f.documents,current=d[stages[s]],a=d.forecast,x=f.sector;
+ $("time").textContent=date(current.published)+" 刊发　"+date(f.day)+" 纳入";
+ $("volume").textContent=(current.total??"未知")+(s?"　较预估 "+fmt(f.gap_pct,"%"):"　预估");
+ for(let id of ["chart","links","notes"])$(id).replaceChildren();
+ for(let j=0;j<=s;j++){
+  const item=d[stages[j]],b=add($("chart"),"div");add(b,"span",names[j]);let line=add(b,"div");add(line,"i").style.width=(item.total||0)/2.5+"%";add(b,"span",item.total??"未知");
+  let l=add($("links"),"a",names[j]+(item.page?" P"+item.page:""));l.href="https://www.cpcaauto.com/newslist.php?id="+item.source+"&types=csjd";l.target="_blank";l.rel="noopener"
+ }
+ $("diff").textContent=s===2?"同比 "+fmt(current.yoy,"%")+"　较月度分析 "+fmt(f.revision," 万辆"):s?"较预估 "+fmt(f.gap," 万辆"):"下次核对零售总量和车型结构";
+ $("part").textContent="新能源预估 "+(a.nev??"未知")+(s===2?"　公布 "+(current.nev??"未知")+"　差 "+fmt(f.nev_gap):"");
+ $("price").textContent=fmt(x.return_5d,"%")+"　"+(x.met?"满足":"未满足");
+ $("rank").textContent="行业排名 "+x.rank+" / 31　相对沪深 300 "+fmt(x.excess_pp," 个百分点");
+ $("bench").textContent=["000300.SH","000905.SH","000852.SH"].map((k,i)=>["沪深 300","中证 500","中证 1000"][i]+" "+fmt(f.benchmarks[k],"%")).join(" ｜ ");
+ note("原假设",a.driver);note("查什么",a.check);
+ if(s===1)note("首次对照","当前只核对月度分析的总量，后续版本尚未纳入。");
+ if(s===2){const q=audit.review.rows[m];note("新增事实",current.note);note("分歧",q.tension);note("判断",q.view);note("再验证",q.next)}
+ table("windows",["材料","起止日","行业超额","行业最低变化","ETF 超额","ETF 最低变化"],stages.map((k,i)=>{let t=r.paths[k];return [names[i],date(t.entry)+" 至 "+date(t.end),fmt(t.industry.open_excess),fmt(t.industry.worst_close,"%"),fmt(t.product?.open_excess),fmt(t.product?.worst_close,"%")]}));
+ $("interval").textContent="预估至排名稿跨 "+r.sessions+" 个交易日，行业相对变化 "+fmt(r.between_pp," 个百分点")+"。搜索窗口内"+(r.trigger?(r.left_censored?"最迟 ":"首次于 ")+date(r.trigger)+" 满足市场条件。":"未满足市场条件。");
+ table("summary",["条件","满足月份","行业正超额","行业六期均值","ETF 正超额","ETF 六期均值"],Object.keys(conditions).map(k=>{const t=audit.totals.industry[k],u=audit.totals.product[k];return [conditions[k],t.n,t.positive,fmt(t.active),u.positive,fmt(u.active)]}))
+}
+frames.forEach((v,i)=>add($("months"),"button",(7+i)+" 月").onclick=()=>{m=i;s=0;draw()});
+names.forEach((v,i)=>add($("stages"),"button",v).onclick=()=>{s=i;draw()});
+$("show").onclick=()=>{const box=$("outcomes");box.hidden=!box.hidden;$("show").textContent=box.hidden?"揭晓后续五日":"隐藏结果";if(!box.hidden)box.scrollIntoView()};
+draw();
+</script></html>

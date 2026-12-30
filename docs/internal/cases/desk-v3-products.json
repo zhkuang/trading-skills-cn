@@ -1,0 +1,128 @@
+{
+  "159611": {
+    "industry": "公用事业",
+    "exposure": "电力运营",
+    "limitation": "不含完整水务、燃气和公用服务",
+    "source": "https://static.cninfo.com.cn/finalpage/2025-10-28/1224738971.PDF"
+  },
+  "159745": {
+    "industry": "建筑材料",
+    "exposure": "建筑材料生产",
+    "limitation": "基建需求不等于所有建材企业利润",
+    "source": "https://static.cninfo.com.cn/finalpage/2025-07-19/1224213803.PDF"
+  },
+  "159766": {
+    "industry": "社会服务",
+    "exposure": "旅游消费",
+    "limitation": "包含航空等跨行业权重，不覆盖全部服务消费",
+    "source": "https://static.cninfo.com.cn/finalpage/2025-07-21/1224215472.PDF"
+  },
+  "159825": {
+    "industry": "农林牧渔",
+    "exposure": "农业产业链",
+    "limitation": "养殖与种植驱动可能相反",
+    "source": "https://static.cninfo.com.cn/finalpage/2025-07-21/1224215515.PDF"
+  },
+  "159996": {
+    "industry": "家用电器",
+    "exposure": "家电整机与零部件",
+    "limitation": "家电产业链不等于受补贴业务",
+    "source": "https://static.cninfo.com.cn/finalpage/2025-10-28/1224738278.PDF"
+  },
+  "512010": {
+    "industry": "医药生物",
+    "exposure": "大盘医药卫生",
+    "limitation": "大盘股偏重，创新药暴露不纯",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-10-28/512010_20251028_236S.pdf"
+  },
+  "512200": {
+    "industry": "房地产",
+    "exposure": "上市房企",
+    "limitation": "全国销售额与单个房企利润不同步",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-07-21/512200_20250721_5ID9.pdf"
+  },
+  "512480": {
+    "industry": "电子",
+    "exposure": "半导体产品与设备",
+    "limitation": "不代表消费电子或全行业",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-07-21/512480_20250721_WH7K.pdf"
+  },
+  "512660": {
+    "industry": "国防军工",
+    "exposure": "军工产业链",
+    "limitation": "民品收入和订单节奏不同",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-07-19/512660_20250719_QYCG.pdf"
+  },
+  "512720": {
+    "industry": "计算机",
+    "exposure": "信息技术应用",
+    "limitation": "混合硬件与软件，不代表单一模型受益",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-03-29/512720_20250329_2F8I.pdf"
+  },
+  "512800": {
+    "industry": "银行",
+    "exposure": "银行经营",
+    "limitation": "不同规模银行利差及资产质量不同",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-07-21/512800_20250721_UIF8.pdf"
+  },
+  "512880": {
+    "industry": "非银金融",
+    "exposure": "证券公司",
+    "limitation": "不含保险，不代表全部非银",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-10-28/512880_20251028_YU56.pdf"
+  },
+  "512980": {
+    "industry": "传媒",
+    "exposure": "传媒内容与平台",
+    "limitation": "不同内容业务景气可能分化",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-07-18/512980_20250718_5GKO.pdf"
+  },
+  "515170": {
+    "industry": "食品饮料",
+    "exposure": "食品饮料消费",
+    "limitation": "权重集中，不代表全行业动销",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-05-30/515170_20250530_KMU4.pdf"
+  },
+  "515220": {
+    "industry": "煤炭",
+    "exposure": "煤炭开采",
+    "limitation": "煤种及长协价格不同",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-07-19/515220_20250719_FW1Z.pdf"
+  },
+  "515790": {
+    "industry": "电力设备",
+    "exposure": "光伏产业链",
+    "limitation": "不代表储能、电网或电池",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-07-21/515790_20250721_R0FJ.pdf"
+  },
+  "515880": {
+    "industry": "通信",
+    "exposure": "通信设备",
+    "limitation": "设备商不等于运营商，也不等于纯光模块",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-01-22/515880_20250122_MGIT.pdf"
+  },
+  "516020": {
+    "industry": "基础化工",
+    "exposure": "化工产业链",
+    "limitation": "不同化学品供需可能相反",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-07-21/516020_20250721_P3UP.pdf"
+  },
+  "516110": {
+    "industry": "汽车",
+    "exposure": "汽车整车与零部件",
+    "limitation": "未覆盖全部小型零部件企业",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-07-19/516110_20250719_VNTF.pdf"
+  },
+  "516960": {
+    "industry": "机械设备",
+    "exposure": "机械设备制造",
+    "limitation": "自动化设备占比和实际订单待核",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-04-22/516960_20250422_Y99O.pdf"
+  },
+  "516970": {
+    "industry": "建筑装饰",
+    "exposure": "基建工程",
+    "limitation": "工程订单可能不转化为利润与现金流",
+    "source": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-08-30/516970_20250830_8F9H.pdf"
+  }
+}

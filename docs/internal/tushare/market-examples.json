@@ -1,0 +1,1343 @@
+{
+  "stock_basic": {
+    "params": {
+      "ts_code": "000001.SZ"
+    },
+    "fields": "ts_code,name,industry,market,list_status,list_date",
+    "doc_id": 25,
+    "note": "股票当前档案，行业归属不能回填历史（示例未实测）"
+  },
+  "trade_cal": {
+    "params": {
+      "exchange": "SSE",
+      "start_date": "20260928",
+      "end_date": "20261002"
+    },
+    "fields": "exchange,cal_date,is_open,pretrade_date",
+    "doc_id": 26,
+    "note": "上交所交易日历，保留休市日（示例未实测）"
+  },
+  "daily": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,open,high,low,close,vol,amount,pct_chg",
+    "doc_id": 27,
+    "note": "股票历史日线，未复权（示例未实测）"
+  },
+  "adj_factor": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,adj_factor",
+    "doc_id": 28,
+    "note": "股票历史复权因子（示例未实测）"
+  },
+  "daily_basic": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,turnover_rate,volume_ratio,pe_ttm,pb,circ_mv",
+    "doc_id": 32,
+    "note": "股票盘后估值与换手率（示例未实测）"
+  },
+  "stk_limit": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,pre_close,up_limit,down_limit",
+    "doc_id": 183,
+    "note": "股票当日涨跌停限价（示例未实测）"
+  },
+  "suspend_d": {
+    "params": {
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,suspend_timing,suspend_type",
+    "doc_id": 214,
+    "note": "单日停复牌事件（示例未实测）"
+  },
+  "weekly": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20240726"
+    },
+    "fields": "ts_code,trade_date,open,high,low,close,vol,amount",
+    "doc_id": 144,
+    "note": "股票历史周线，使用周五（示例未实测）"
+  },
+  "monthly": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,open,high,low,close,vol,amount",
+    "doc_id": 145,
+    "note": "股票历史月线，使用月末交易日（示例未实测）"
+  },
+  "stk_mins": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "freq": "5min",
+      "start_date": "2026-09-30 09:30:00",
+      "end_date": "2026-09-30 09:45:00"
+    },
+    "fields": "ts_code,trade_time,open,high,low,close,vol,amount",
+    "doc_id": 370,
+    "note": "股票历史五分钟线，需历史分钟权限（示例未实测）"
+  },
+  "rt_k": {
+    "params": {
+      "ts_code": "000001.SZ"
+    },
+    "fields": "ts_code,trade_time,pre_close,open,high,low,close,vol,amount",
+    "doc_id": 372,
+    "note": "股票盘中实时日线快照（示例未实测）"
+  },
+  "rt_min": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "freq": "5MIN"
+    },
+    "fields": "ts_code,time,open,high,low,close,vol,amount",
+    "doc_id": 374,
+    "note": "股票盘中实时五分钟线，频率大写（示例未实测）"
+  },
+  "etf_mins": {
+    "params": {
+      "ts_code": "510300.SH",
+      "freq": "5min",
+      "start_date": "2026-09-30 09:30:00",
+      "end_date": "2026-09-30 09:45:00"
+    },
+    "fields": "ts_code,trade_time,open,high,low,close,vol,amount",
+    "doc_id": 387,
+    "note": "ETF历史五分钟线，需历史分钟权限（示例未实测）"
+  },
+  "rt_etf_k": {
+    "params": {
+      "ts_code": "510300.SH"
+    },
+    "fields": "ts_code,trade_time,pre_close,open,high,low,close,vol,amount",
+    "doc_id": 400,
+    "note": "ETF盘中实时日线快照（示例未实测）"
+  },
+  "rt_etf_min": {
+    "params": {
+      "ts_code": "510300.SH",
+      "freq": "5MIN"
+    },
+    "fields": "ts_code,time,open,high,low,close,vol,amount",
+    "doc_id": 416,
+    "note": "ETF盘中实时五分钟线，频率大写（示例未实测）"
+  },
+  "idx_mins": {
+    "params": {
+      "ts_code": "000001.SH",
+      "freq": "5min",
+      "start_date": "2026-09-30 09:30:00",
+      "end_date": "2026-09-30 09:45:00"
+    },
+    "fields": "ts_code,trade_time,open,high,low,close,vol,amount",
+    "doc_id": 419,
+    "note": "上证综指历史五分钟线，需历史分钟权限（示例未实测）"
+  },
+  "rt_idx_k": {
+    "params": {
+      "ts_code": "000001.SH"
+    },
+    "fields": "ts_code,trade_time,pre_close,open,high,low,close,vol,amount",
+    "doc_id": 403,
+    "note": "上证综指盘中实时日线快照（示例未实测）"
+  },
+  "rt_idx_min": {
+    "params": {
+      "ts_code": "000001.SH",
+      "freq": "5MIN"
+    },
+    "fields": "ts_code,time,open,high,low,close,vol,amount",
+    "doc_id": 420,
+    "note": "上证综指盘中实时五分钟线，频率大写（示例未实测）"
+  },
+  "fund_basic": {
+    "params": {
+      "ts_code": "510300.SH",
+      "market": "E"
+    },
+    "fields": "ts_code,name,management,fund_type,list_date,benchmark",
+    "doc_id": 19,
+    "note": "场内基金档案及业绩基准（示例未实测）"
+  },
+  "etf_basic": {
+    "params": {
+      "ts_code": "510300.SH"
+    },
+    "fields": "ts_code,csname,index_code,index_name,list_date,etf_type",
+    "doc_id": 385,
+    "note": "ETF与跟踪指数的对应关系（示例未实测）"
+  },
+  "fund_daily": {
+    "params": {
+      "ts_code": "510300.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,open,high,low,close,vol,amount,pct_chg",
+    "doc_id": 127,
+    "note": "ETF历史日线，成交价不同于净值（示例未实测）"
+  },
+  "etf_share_size": {
+    "params": {
+      "ts_code": "510300.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,total_share,total_size,nav,close",
+    "doc_id": 408,
+    "note": "ETF历史份额、规模及净值（示例未实测）"
+  },
+  "fund_adj": {
+    "params": {
+      "ts_code": "510300.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,adj_factor",
+    "doc_id": 199,
+    "note": "ETF历史复权因子（示例未实测）"
+  },
+  "etf_limit": {
+    "params": {
+      "ts_code": "510300.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,pre_close,up_limit,down_limit",
+    "doc_id": 491,
+    "note": "ETF当日涨跌停限价（示例未实测）"
+  },
+  "fund_nav": {
+    "params": {
+      "ts_code": "510300.SH",
+      "start_date": "20260930",
+      "end_date": "20260930"
+    },
+    "fields": "ts_code,ann_date,nav_date,unit_nav,accum_nav",
+    "doc_id": 119,
+    "note": "按净值日期查询，回看时另核公告日（示例未实测）"
+  },
+  "fund_share": {
+    "params": {
+      "ts_code": "510300.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,fd_share",
+    "doc_id": 207,
+    "note": "场内基金历史份额（示例未实测）"
+  },
+  "fund_portfolio": {
+    "params": {
+      "ts_code": "510300.SH",
+      "period": "20240930"
+    },
+    "fields": "ts_code,ann_date,end_date,symbol,mkv,amount",
+    "doc_id": 121,
+    "note": "单只基金季报持仓，仅在披露后可见（示例未实测）"
+  },
+  "index_basic": {
+    "params": {
+      "ts_code": "000300.SH"
+    },
+    "fields": "ts_code,name,publisher,category,list_date",
+    "doc_id": 94,
+    "note": "沪深300指数档案（示例未实测）"
+  },
+  "index_daily": {
+    "params": {
+      "ts_code": "000300.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,open,high,low,close,vol,amount,pct_chg",
+    "doc_id": 95,
+    "note": "沪深300历史日线（示例未实测）"
+  },
+  "index_weight": {
+    "params": {
+      "index_code": "000016.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "index_code,con_code,trade_date,weight",
+    "doc_id": 96,
+    "note": "上证50月末成分及权重，按月更新（示例未实测）"
+  },
+  "index_dailybasic": {
+    "params": {
+      "ts_code": "000300.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,turnover_rate,pe_ttm,pb,total_mv",
+    "doc_id": 128,
+    "note": "沪深300历史估值与换手率（示例未实测）"
+  },
+  "index_classify": {
+    "params": {
+      "level": "L1",
+      "src": "SW2021"
+    },
+    "fields": "index_code,industry_name,level,parent_code",
+    "doc_id": 181,
+    "note": "申万2021版一级行业目录（示例未实测）"
+  },
+  "index_member_all": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "is_new": "Y"
+    },
+    "fields": "ts_code,l1_name,l2_name,l3_name,in_date,out_date",
+    "doc_id": 335,
+    "note": "单股当前申万行业，历史归属另核进出日期（示例未实测）"
+  },
+  "sw_daily": {
+    "params": {
+      "ts_code": "801780.SI",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,name,close,pct_change,pe,pb",
+    "doc_id": 327,
+    "note": "申万银行行业历史日线（示例未实测）"
+  },
+  "moneyflow": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,buy_lg_amount,sell_lg_amount,net_mf_amount",
+    "doc_id": 170,
+    "note": "单股分单规模的日度资金流（示例未实测）"
+  },
+  "moneyflow_ths": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,net_amount,net_d5_amount",
+    "doc_id": 348,
+    "note": "同花顺单股日度资金流（示例未实测）"
+  },
+  "moneyflow_dc": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,net_amount,net_amount_rate",
+    "doc_id": 349,
+    "note": "东财单股日度主力净流入（示例未实测）"
+  },
+  "moneyflow_cnt_ths": {
+    "params": {
+      "ts_code": "885748.TI",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,name,company_num,net_amount",
+    "doc_id": 371,
+    "note": "同花顺概念板块日度净额，单位亿元（示例未实测）"
+  },
+  "moneyflow_ind_ths": {
+    "params": {
+      "ts_code": "881273.TI",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,industry,net_amount",
+    "doc_id": 343,
+    "note": "同花顺行业盘后净额，单位亿元（示例未实测）"
+  },
+  "moneyflow_ind_dc": {
+    "params": {
+      "ts_code": "BK1184.DC",
+      "trade_date": "20260930",
+      "content_type": "概念"
+    },
+    "fields": "ts_code,trade_date,name,net_amount,net_amount_rate",
+    "doc_id": 344,
+    "note": "东财概念板块盘后主力净额，单位元（示例未实测）"
+  },
+  "moneyflow_mkt_dc": {
+    "params": {
+      "trade_date": "20260930"
+    },
+    "fields": "trade_date,close_sh,close_sz,net_amount,net_amount_rate",
+    "doc_id": 345,
+    "note": "东财市场日度资金流（示例未实测）"
+  },
+  "margin": {
+    "params": {
+      "exchange_id": "SSE",
+      "trade_date": "20260930"
+    },
+    "fields": "trade_date,exchange_id,rzye,rqye,rzrqye",
+    "doc_id": 58,
+    "note": "上交所单日两融汇总（示例未实测）"
+  },
+  "margin_detail": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,rzye,rzmre,rqye,rzrqye",
+    "doc_id": 59,
+    "note": "单股单日两融余额及融资买入额（示例未实测）"
+  },
+  "income": {
+    "params": {
+      "ts_code": "600519.SH",
+      "period": "20241231"
+    },
+    "fields": "ts_code,ann_date,f_ann_date,end_date,total_revenue,n_income_attr_p",
+    "doc_id": 33,
+    "note": "年度利润表，按实际公告日控制可见性（示例未实测）"
+  },
+  "balancesheet": {
+    "params": {
+      "ts_code": "600519.SH",
+      "period": "20241231"
+    },
+    "fields": "ts_code,ann_date,f_ann_date,end_date,total_assets,total_liab",
+    "doc_id": 36,
+    "note": "年度资产负债表，区分报告期与公告日（示例未实测）"
+  },
+  "cashflow": {
+    "params": {
+      "ts_code": "600519.SH",
+      "period": "20241231"
+    },
+    "fields": "ts_code,ann_date,f_ann_date,end_date,n_cashflow_act",
+    "doc_id": 44,
+    "note": "年度经营现金流量净额（示例未实测）"
+  },
+  "fina_indicator": {
+    "params": {
+      "ts_code": "600519.SH",
+      "period": "20241231"
+    },
+    "fields": "ts_code,ann_date,end_date,eps,roe,grossprofit_margin",
+    "doc_id": 79,
+    "note": "年度财务指标，保留公告日期（示例未实测）"
+  },
+  "fina_audit": {
+    "params": {
+      "ts_code": "600519.SH",
+      "period": "20241231"
+    },
+    "fields": "ts_code,ann_date,end_date,audit_result,audit_agency",
+    "doc_id": 80,
+    "note": "年报审计意见（示例未实测）"
+  },
+  "fina_mainbz": {
+    "params": {
+      "ts_code": "600519.SH",
+      "period": "20241231",
+      "type": "P"
+    },
+    "fields": "ts_code,end_date,bz_item,bz_sales,bz_profit",
+    "doc_id": 81,
+    "note": "年度主营业务按产品分组，另核公告日（示例未实测）"
+  },
+  "disclosure_date": {
+    "params": {
+      "ts_code": "600519.SH",
+      "end_date": "20241231"
+    },
+    "fields": "ts_code,end_date,ann_date,pre_date,actual_date",
+    "doc_id": 162,
+    "note": "年报预约披露与实际披露日（示例未实测）"
+  },
+  "forecast": {
+    "params": {
+      "ts_code": "600519.SH",
+      "start_date": "20240101",
+      "end_date": "20241231"
+    },
+    "fields": "ts_code,ann_date,end_date,type,p_change_min,p_change_max",
+    "doc_id": 45,
+    "note": "按公告区间查业绩预告，可能无披露（示例未实测）"
+  },
+  "express": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "start_date": "20240101",
+      "end_date": "20241231"
+    },
+    "fields": "ts_code,ann_date,end_date,revenue,n_income",
+    "doc_id": 46,
+    "note": "按公告区间查业绩快报，可能无披露（示例未实测）"
+  },
+  "dividend": {
+    "params": {
+      "ts_code": "600519.SH",
+      "ex_date": "20240619"
+    },
+    "fields": "ts_code,end_date,ann_date,ex_date,cash_div_tax",
+    "doc_id": 103,
+    "note": "单次除息事件，按除权除息日筛选（示例未实测）"
+  },
+  "ths_daily": {
+    "params": {
+      "ts_code": "885748.TI",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,pct_change,vol",
+    "doc_id": 260,
+    "note": "同花顺板块历史日线（示例未实测）"
+  },
+  "ths_member": {
+    "params": {
+      "ts_code": "885748.TI",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,con_code,con_name,trade_date",
+    "doc_id": 261,
+    "note": "同花顺成分文档强调最新成分，须核对实际返回日期（示例未实测）"
+  },
+  "dc_index": {
+    "params": {
+      "ts_code": "BK1184.DC",
+      "trade_date": "20260930",
+      "idx_type": "概念板块"
+    },
+    "fields": "ts_code,trade_date,name,up_num,down_num",
+    "doc_id": 362,
+    "note": "东财单个概念板块历史涨跌家数（示例未实测）"
+  },
+  "dc_member": {
+    "params": {
+      "ts_code": "BK1184.DC",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,con_code,name",
+    "doc_id": 363,
+    "note": "东财历史板块成分自2024年12月20日起（示例未实测）"
+  },
+  "dc_daily": {
+    "params": {
+      "ts_code": "BK1184.DC",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,pct_change,amount",
+    "doc_id": 382,
+    "note": "东财板块历史日线（示例未实测）"
+  },
+  "cyq_perf": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,cost_50pct,weight_avg,winner_rate",
+    "doc_id": 293,
+    "note": "单股日度筹码成本和获利比例（示例未实测）"
+  },
+  "cyq_chips": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,price,percent",
+    "doc_id": 294,
+    "note": "单股单日筹码分布，每个价位一行（示例未实测）"
+  },
+  "stk_auction_o": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,vol,amount,vwap",
+    "doc_id": 353,
+    "note": "历史开盘集合竞价（示例未实测）"
+  },
+  "stk_auction_c": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,vol,amount,vwap",
+    "doc_id": 354,
+    "note": "历史收盘集合竞价（示例未实测）"
+  },
+  "report_rc": {
+    "params": {
+      "ts_code": "600519.SH",
+      "start_date": "20240402",
+      "end_date": "20240405"
+    },
+    "fields": "ts_code,report_date,org_name,quarter,eps,rating",
+    "doc_id": 292,
+    "note": "单股短期研报盈利预测，按报告日筛选（示例未实测）"
+  },
+  "limit_list_d": {
+    "params": {
+      "trade_date": "20240725",
+      "limit_type": "U",
+      "exchange": "SH"
+    },
+    "fields": "ts_code,trade_date,name,first_time,open_times,limit_times",
+    "doc_id": 298,
+    "note": "沪市单日涨停股和开板次数（示例未实测）"
+  },
+  "limit_step": {
+    "params": {
+      "trade_date": "20240725",
+      "nums": "2"
+    },
+    "fields": "ts_code,trade_date,name,nums",
+    "doc_id": 356,
+    "note": "单日二连板股票（示例未实测）"
+  },
+  "limit_cpt_list": {
+    "params": {
+      "trade_date": "20240725"
+    },
+    "fields": "ts_code,trade_date,name,up_nums,rank",
+    "doc_id": 357,
+    "note": "单日涨停活跃板块排名（示例未实测）"
+  },
+  "rt_min_daily": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "freq": "30MIN"
+    },
+    "fields": "time,open,high,low,close,vol,amount",
+    "doc_id": 457,
+    "note": "股票盘中实时，从当日开盘累计至当前的半小时线（示例未实测）"
+  },
+  "rt_etf_min_daily": {
+    "params": {
+      "ts_code": "510300.SH",
+      "freq": "30MIN"
+    },
+    "fields": "time,open,high,low,close,vol,amount",
+    "doc_id": 470,
+    "note": "ETF盘中实时，从当日开盘累计至当前的半小时线（示例未实测）"
+  },
+  "rt_etf_sz_iopv": {
+    "params": {
+      "ts_code": "159996.SZ"
+    },
+    "fields": "ts_code,trade_time,price,iopv,pre_iopv",
+    "doc_id": 454,
+    "note": "深市ETF盘中实时参考净值（示例未实测）"
+  },
+  "rt_sw_k": {
+    "params": {
+      "ts_code": "801780.SI"
+    },
+    "fields": "ts_code,name,trade_time,close,pre_close,vol,amount",
+    "doc_id": 417,
+    "note": "申万行业指数盘中实时日线（示例未实测）"
+  },
+  "sw_mins": {
+    "params": {
+      "ts_code": "801780.SI",
+      "freq": "5min",
+      "start_date": "2026-09-30 09:30:00",
+      "end_date": "2026-09-30 09:45:00"
+    },
+    "fields": "ts_code,trade_time,open,high,low,close,vol,amount",
+    "doc_id": 469,
+    "note": "申万行业指数历史五分钟线（示例未实测）"
+  },
+  "stk_auction": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,price,vol,amount,volume_ratio",
+    "doc_id": 369,
+    "note": "开盘竞价成交，可查历史，当日约9点26至29分更新（示例未实测）"
+  },
+  "etf_auction": {
+    "params": {
+      "ts_code": "510300.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,price,vol,amount,volume_ratio",
+    "doc_id": 493,
+    "note": "ETF开盘竞价成交，可查历史，当日约9点25至29分更新（示例未实测）"
+  },
+  "etf_sh_cons": {
+    "params": {
+      "ts_code": "510300.SH",
+      "trade_date": "20260930",
+      "con_code": "600519.SH"
+    },
+    "fields": "ts_code,trade_date,con_code,qty,sub_flag,cpr",
+    "doc_id": 471,
+    "note": "沪市ETF盘前申赎篮子中的单一成分（示例未实测）"
+  },
+  "etf_sz_cons": {
+    "params": {
+      "ts_code": "159996.SZ",
+      "trade_date": "20260930",
+      "con_code": "000333.SZ"
+    },
+    "fields": "ts_code,trade_date,con_code,qty,sub_flag,cpr",
+    "doc_id": 472,
+    "note": "深市ETF盘前申赎篮子中的单一成分（示例未实测）"
+  },
+  "etf_bs_sh_detail": {
+    "params": {
+      "ts_code": "510300.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,ann_date,trade_date,creation_redemption_unit,estimated_cash_component,max_cash_ratio",
+    "doc_id": 535,
+    "note": "沪市ETF盘前申赎清单，查最小单位和现金替代上限（示例未实测）"
+  },
+  "etf_bs_sz_detail": {
+    "params": {
+      "ts_code": "159996.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,ann_date,trade_date,creation_redemption_unit,estimated_cash_component,max_cash_ratio",
+    "doc_id": 536,
+    "note": "深市ETF盘前申赎清单，查最小单位和现金替代上限，文档示例误写沪市接口名（示例未实测）"
+  },
+  "fund_factor_pro": {
+    "params": {
+      "ts_code": "510300.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,atr_bfq,ema_bfq_20",
+    "doc_id": 359,
+    "note": "ETF日频技术因子，未复权口径（示例未实测）"
+  },
+  "idx_factor_pro": {
+    "params": {
+      "ts_code": "000300.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,atr_bfq,ema_bfq_20",
+    "doc_id": 358,
+    "note": "指数日频技术因子（示例未实测）"
+  },
+  "etf_index": {
+    "params": {
+      "ts_code": "000300.SH"
+    },
+    "fields": "ts_code,indx_name,indx_csname,pub_party_name,pub_date",
+    "doc_id": 386,
+    "note": "ETF跟踪标的指数信息，入参用指数代码（示例未实测）"
+  },
+  "fund_manager": {
+    "params": {
+      "ts_code": "510300.SH",
+      "limit": 3
+    },
+    "fields": "ts_code,ann_date,name,begin_date,end_date",
+    "doc_id": 208,
+    "note": "单只基金经理任期，至多三条（示例未实测）"
+  },
+  "mkt_idx_bmk": {
+    "params": {
+      "ts_code": "000300.SH"
+    },
+    "fields": "ts_code,name,bmk_level,bmk_type",
+    "doc_id": 462,
+    "note": "公募基金业绩比较基准分类（示例未实测）"
+  },
+  "fund_div": {
+    "params": {
+      "ts_code": "510300.SH"
+    },
+    "fields": "ts_code,ann_date,record_date,ex_date,div_cash",
+    "doc_id": 120,
+    "note": "单只基金历史分红记录（示例未实测）"
+  },
+  "csrc_fund_new": {
+    "params": {
+      "report_date": "20261113"
+    },
+    "fields": "company,fund_name,report_date,status,status_date",
+    "doc_id": 537,
+    "note": "指定报送日的新基金申报状态（示例未实测）"
+  },
+  "index_weekly": {
+    "params": {
+      "ts_code": "000300.SH",
+      "trade_date": "20240726"
+    },
+    "fields": "ts_code,trade_date,open,high,low,close,vol,amount",
+    "doc_id": 171,
+    "note": "指数历史周线（示例未实测）"
+  },
+  "index_monthly": {
+    "params": {
+      "ts_code": "000300.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,open,high,low,close,vol,amount",
+    "doc_id": 172,
+    "note": "指数历史月线（示例未实测）"
+  },
+  "ci_index_member": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "is_new": "Y"
+    },
+    "fields": "ts_code,l1_name,l2_name,l3_name,in_date,out_date",
+    "doc_id": 373,
+    "note": "单股当前中信行业归属（示例未实测）"
+  },
+  "ci_daily": {
+    "params": {
+      "ts_code": "CI005001.CI",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,pct_change,amount",
+    "doc_id": 308,
+    "note": "中信行业指数历史日线（示例未实测）"
+  },
+  "ci_index_weight_d": {
+    "params": {
+      "ts_code": "CI005001.CI",
+      "trade_date": "20261109",
+      "con_code": "000059.SZ"
+    },
+    "fields": "ts_code,con_code,trade_date,index_type,weight",
+    "doc_id": 518,
+    "note": "中信行业指数单一成分当日权重（示例未实测）"
+  },
+  "index_global": {
+    "params": {
+      "ts_code": "XIN9",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,pct_chg",
+    "doc_id": 211,
+    "note": "富时中国A50历史指数（示例未实测）"
+  },
+  "daily_info": {
+    "params": {
+      "ts_code": "SH_FUND_ETF",
+      "trade_date": "20260930"
+    },
+    "fields": "trade_date,ts_code,ts_name,amount,vol",
+    "doc_id": 215,
+    "note": "上交所ETF单日市场合计（示例未实测）"
+  },
+  "sz_daily_info": {
+    "params": {
+      "ts_code": "ETF",
+      "trade_date": "20260930"
+    },
+    "fields": "trade_date,ts_code,count,amount,vol",
+    "doc_id": 268,
+    "note": "深交所ETF单日市场合计（示例未实测）"
+  },
+  "idx_anns": {
+    "params": {
+      "ann_date": "20260416"
+    },
+    "fields": "ann_date,title,source,type",
+    "doc_id": 460,
+    "note": "单日指数公司公告标题（示例未实测）"
+  },
+  "ts_index": {
+    "params": {
+      "ts_code": "800001.TS",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,name,l1_name,count",
+    "doc_id": 555,
+    "note": "TS历史成分数，名称与分类仍为当前值（示例未实测）"
+  },
+  "ts_member": {
+    "params": {
+      "ts_code": "800001.TS",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,con_code,name",
+    "doc_id": 557,
+    "note": "TS概念成分快照自2025年3月28日起（示例未实测）"
+  },
+  "ts_daily": {
+    "params": {
+      "ts_code": "800001.TS",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,pct_change,up_num,down_num,limit_up_num",
+    "doc_id": 556,
+    "note": "TS概念盘后行情与涨跌家数（示例未实测）"
+  },
+  "tdx_index": {
+    "params": {
+      "ts_code": "880728.TDX",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,name,idx_type,idx_count",
+    "doc_id": 376,
+    "note": "通达信板块分类及当日成分数量（示例未实测）"
+  },
+  "tdx_member": {
+    "params": {
+      "ts_code": "880728.TDX",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,con_code,con_name",
+    "doc_id": 377,
+    "note": "通达信单个板块的当日成分（示例未实测）"
+  },
+  "tdx_daily": {
+    "params": {
+      "ts_code": "880728.TDX",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,pct_change,up_num,down_num",
+    "doc_id": 378,
+    "note": "通达信板块历史行情与涨跌家数（示例未实测）"
+  },
+  "ths_index": {
+    "params": {
+      "ts_code": "885748.TI"
+    },
+    "fields": "ts_code,name,count,list_date,type",
+    "doc_id": 259,
+    "note": "同花顺单个板块当前档案（示例未实测）"
+  },
+  "kpl_list": {
+    "params": {
+      "trade_date": "20240927",
+      "tag": "炸板"
+    },
+    "fields": "ts_code,trade_date,name,tag,theme,status",
+    "doc_id": 347,
+    "note": "开盘啦单日炸板池及关联题材（示例未实测）"
+  },
+  "kpl_concept_cons": {
+    "params": {
+      "trade_date": "20241014",
+      "ts_code": "000111.KP"
+    },
+    "fields": "ts_code,name,trade_date,con_code,con_name",
+    "doc_id": 351,
+    "note": "开盘啦历史题材成分（示例未实测）"
+  },
+  "kpl_member": {
+    "params": {
+      "trade_date": "20261225",
+      "con_code": "000001.SZ"
+    },
+    "fields": "ts_code,plate_name,con_code,trade_date",
+    "doc_id": 561,
+    "note": "开盘啦单股概念快照自2026年12月25日起（示例未实测）"
+  },
+  "ths_hot": {
+    "params": {
+      "trade_date": "20240315",
+      "ts_code": "300750.SZ",
+      "market": "热股",
+      "is_new": "N"
+    },
+    "fields": "trade_date,ts_code,rank,rank_time,hot",
+    "doc_id": 320,
+    "note": "同花顺盘中与盘后分时采样，按榜单时间核对（示例未实测）"
+  },
+  "dc_hot": {
+    "params": {
+      "trade_date": "20240415",
+      "ts_code": "601099.SH",
+      "market": "A股市场",
+      "hot_type": "人气榜",
+      "is_new": "Y"
+    },
+    "fields": "trade_date,ts_code,rank,rank_time",
+    "doc_id": 321,
+    "note": "东财指定交易日最终人气榜，盘后更新（示例未实测）"
+  },
+  "limit_list_ths": {
+    "params": {
+      "trade_date": "20241125",
+      "limit_type": "涨停池",
+      "market": "GEM"
+    },
+    "fields": "trade_date,ts_code,name,tag,status,first_lu_time",
+    "doc_id": 355,
+    "note": "同花顺创业板单日涨停池（示例未实测）"
+  },
+  "top_list": {
+    "params": {
+      "trade_date": "20180928",
+      "ts_code": "002219.SZ"
+    },
+    "fields": "ts_code,trade_date,net_amount,reason",
+    "doc_id": 106,
+    "note": "单股单日龙虎榜上榜原因与净额（示例未实测）"
+  },
+  "top_inst": {
+    "params": {
+      "trade_date": "20210524",
+      "ts_code": "000592.SZ"
+    },
+    "fields": "ts_code,trade_date,buy,sell,side,reason",
+    "doc_id": 107,
+    "note": "单股单日龙虎榜席位明细（示例未实测）"
+  },
+  "hm_list": {
+    "params": {
+      "name": "龙飞虎"
+    },
+    "fields": "name,orgs",
+    "doc_id": 311,
+    "note": "游资分类名录，按官方示例名称筛选（示例未实测）"
+  },
+  "hm_detail": {
+    "params": {
+      "trade_date": "20240725"
+    },
+    "fields": "trade_date,ts_code,hm_name,net_amount",
+    "doc_id": 312,
+    "note": "单日游资交易明细，归属为供应商分类（示例未实测）"
+  },
+  "stk_nineturn": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "2026-09-30 00:00:00",
+      "freq": "daily"
+    },
+    "fields": "ts_code,trade_date,up_count,down_count,nine_up_turn,nine_down_turn",
+    "doc_id": 364,
+    "note": "盘后日频九转序列（示例未实测）"
+  },
+  "stk_ah_comparison": {
+    "params": {
+      "ts_code": "601398.SH",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,hk_code,trade_date,ah_comparison,ah_premium",
+    "doc_id": 399,
+    "note": "盘后A股与H股比价，使用两地上市样本（示例未实测）"
+  },
+  "stk_surv": {
+    "params": {
+      "ts_code": "002223.SZ",
+      "trade_date": "20211024"
+    },
+    "fields": "ts_code,surv_date,rece_mode,rece_org",
+    "doc_id": 275,
+    "note": "单股单日机构调研记录（示例未实测）"
+  },
+  "broker_recommend": {
+    "params": {
+      "month": "202407"
+    },
+    "fields": "month,broker,ts_code,name",
+    "doc_id": 267,
+    "note": "券商月度金股，文档仅支持按月筛选（示例未实测）"
+  },
+  "margin_secs": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,name,exchange",
+    "doc_id": 326,
+    "note": "盘前核对单股是否属于两融标的（示例未实测）"
+  },
+  "slb_len": {
+    "params": {
+      "trade_date": "20240725"
+    },
+    "fields": "trade_date,ob,repo_amount,repay_amount,cb",
+    "doc_id": 331,
+    "note": "转融资历史单日汇总，单位亿元（示例未实测）"
+  },
+  "margin_mkt_d": {
+    "params": {
+      "trade_date": "20260930"
+    },
+    "fields": "trade_date,fin_balance,sec_balance,total_balance,balance_ratio",
+    "doc_id": 539,
+    "note": "沪深两融单日汇总，次交易日盘前更新（示例未实测）"
+  },
+  "margin_mkt_m": {
+    "params": {
+      "month": "202609"
+    },
+    "fields": "month,rzye,rqye,rzrqye",
+    "doc_id": 540,
+    "note": "沪深两融月度余额（示例未实测）"
+  },
+  "margin_coll": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "trade_date,ts_code,qty,guar_mcap,guar_ratio",
+    "doc_id": 541,
+    "note": "两融担保证券，文档标题接口名与代码示例有差异（示例未实测）"
+  },
+  "stock_company": {
+    "params": {
+      "ts_code": "000001.SZ"
+    },
+    "fields": "ts_code,com_name,exchange,setup_date,province,city",
+    "doc_id": 112,
+    "note": "上市公司基本信息（示例未实测）"
+  },
+  "stk_premarket": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,total_share,float_share,pre_close",
+    "doc_id": 329,
+    "note": "盘前股本和昨收（示例未实测）"
+  },
+  "bak_basic": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,name,industry,float_share,total_share",
+    "doc_id": 262,
+    "note": "单股历史基本信息快照（示例未实测）"
+  },
+  "bak_daily": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,turn_over,swing,vol_ratio",
+    "doc_id": 255,
+    "note": "单股历史备用行情（示例未实测）"
+  },
+  "new_share": {
+    "params": {
+      "start_date": "20240722",
+      "end_date": "20240726"
+    },
+    "fields": "ts_code,name,ipo_date,issue_date,price",
+    "doc_id": 123,
+    "note": "一周内上网发行的新股（示例未实测）"
+  },
+  "stock_st": {
+    "params": {
+      "ts_code": "300313.SZ",
+      "trade_date": "20250813"
+    },
+    "fields": "ts_code,trade_date,name,type,type_name",
+    "doc_id": 397,
+    "note": "指定交易日核对风险警示名单（示例未实测）"
+  },
+  "st": {
+    "params": {
+      "ts_code": "300125.SZ"
+    },
+    "fields": "ts_code,pub_date,imp_date,st_type",
+    "doc_id": 423,
+    "note": "单股风险警示公告与实施日期（示例未实测）"
+  },
+  "stock_hsgt": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930",
+      "type": "HK_SZ"
+    },
+    "fields": "ts_code,trade_date,type,type_name",
+    "doc_id": 398,
+    "note": "盘前核对深股通标的，自2025年8月12日起（示例未实测）"
+  },
+  "namechange": {
+    "params": {
+      "ts_code": "000001.SZ"
+    },
+    "fields": "ts_code,name,start_date,end_date,ann_date",
+    "doc_id": 100,
+    "note": "单股历史名称及生效区间（示例未实测）"
+  },
+  "bse_mapping": {
+    "params": {
+      "o_code": "838163.BJ"
+    },
+    "fields": "name,o_code,n_code,list_date",
+    "doc_id": 375,
+    "note": "北交所新旧代码映射（示例未实测）"
+  },
+  "stk_managers": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "start_date": "20240101",
+      "end_date": "20240331"
+    },
+    "fields": "ts_code,ann_date,title,begin_date,end_date",
+    "doc_id": 193,
+    "note": "单季管理层任职公告（示例未实测）"
+  },
+  "stk_rewards": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "end_date": "20241231"
+    },
+    "fields": "ts_code,ann_date,end_date,title,reward,hold_vol",
+    "doc_id": 194,
+    "note": "年度管理层薪酬与持股（示例未实测）"
+  },
+  "hsgt_top10": {
+    "params": {
+      "trade_date": "20240725",
+      "market_type": "1"
+    },
+    "fields": "trade_date,ts_code,rank,amount,net_amount",
+    "doc_id": 48,
+    "note": "沪股通当日成交前十，使用历史披露期（示例未实测）"
+  },
+  "stk_weekly_monthly": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260918",
+      "freq": "week"
+    },
+    "fields": "ts_code,trade_date,end_date,freq,close",
+    "doc_id": 336,
+    "note": "按周五日期取股票周线，end_date为计算截至日（示例未实测）"
+  },
+  "stk_week_month_adj": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "trade_date": "20260930",
+      "freq": "month"
+    },
+    "fields": "ts_code,trade_date,end_date,freq,close,close_qfq,close_hfq",
+    "doc_id": 365,
+    "note": "股票月线及前后复权价格（示例未实测）"
+  },
+  "top10_holders": {
+    "params": {
+      "ts_code": "600519.SH",
+      "period": "20241231"
+    },
+    "fields": "ts_code,ann_date,end_date,holder_name,hold_amount,hold_ratio",
+    "doc_id": 61,
+    "note": "年末十大股东，须核对实际公告日（示例未实测）"
+  },
+  "top10_floatholders": {
+    "params": {
+      "ts_code": "600519.SH",
+      "period": "20241231"
+    },
+    "fields": "ts_code,ann_date,end_date,holder_name,hold_amount,hold_ratio",
+    "doc_id": 62,
+    "note": "年末十大流通股东，须核对实际公告日（示例未实测）"
+  },
+  "pledge_stat": {
+    "params": {
+      "ts_code": "000014.SZ",
+      "end_date": "20180928"
+    },
+    "fields": "ts_code,end_date,pledge_count,pledge_ratio",
+    "doc_id": 110,
+    "note": "单股指定周末质押比例（示例未实测）"
+  },
+  "pledge_detail": {
+    "params": {
+      "ts_code": "000014.SZ",
+      "ann_date": "20180106"
+    },
+    "fields": "ts_code,ann_date,pledge_amount,start_date,end_date",
+    "doc_id": 111,
+    "note": "单股指定公告日质押明细（示例未实测）"
+  },
+  "repurchase": {
+    "params": {
+      "ann_date": "20240725"
+    },
+    "fields": "ts_code,ann_date,proc,vol,amount",
+    "doc_id": 124,
+    "note": "单日回购公告进度（示例未实测）"
+  },
+  "share_float": {
+    "params": {
+      "ts_code": "000998.SZ",
+      "ann_date": "20181220"
+    },
+    "fields": "ts_code,ann_date,float_date,float_share,float_ratio",
+    "doc_id": 160,
+    "note": "单股限售解禁公告与解禁日期（示例未实测）"
+  },
+  "block_trade": {
+    "params": {
+      "ts_code": "600519.SH",
+      "start_date": "20240722",
+      "end_date": "20240726"
+    },
+    "fields": "ts_code,trade_date,price,vol,amount",
+    "doc_id": 161,
+    "note": "单股一周内大宗交易，可能无成交（示例未实测）"
+  },
+  "stk_holdernumber": {
+    "params": {
+      "ts_code": "000001.SZ",
+      "enddate": "20240930"
+    },
+    "fields": "ts_code,ann_date,end_date,holder_num",
+    "doc_id": 166,
+    "note": "股东户数，截止日参数拼作enddate（示例未实测）"
+  },
+  "stk_holdertrade": {
+    "params": {
+      "ann_date": "20240725",
+      "holder_type": "G",
+      "trade_type": "DE"
+    },
+    "fields": "ts_code,ann_date,holder_type,in_de,change_vol",
+    "doc_id": 175,
+    "note": "单日高管减持公告（示例未实测）"
+  },
+  "stk_seasoned": {
+    "params": {
+      "ann_date": "20260910"
+    },
+    "fields": "ts_code,ann_date,first_ann_date,cur_stage,fo_type",
+    "doc_id": 494,
+    "note": "单日增发进度公告（示例未实测）"
+  },
+  "stk_shock": {
+    "params": {
+      "trade_date": "20260416"
+    },
+    "fields": "ts_code,trade_date,name,reason,period",
+    "doc_id": 451,
+    "note": "单日交易异常波动公告（示例未实测）"
+  },
+  "stk_high_shock": {
+    "params": {
+      "trade_date": "20260312"
+    },
+    "fields": "ts_code,trade_date,name,reason,period",
+    "doc_id": 452,
+    "note": "单日严重异常波动公告（示例未实测）"
+  },
+  "stk_alert": {
+    "params": {
+      "trade_date": "20260311"
+    },
+    "fields": "ts_code,name,start_date,end_date,type",
+    "doc_id": 453,
+    "note": "单日交易所重点提示证券（示例未实测）"
+  },
+  "fgn_hold": {
+    "params": {
+      "trade_date": "20261222",
+      "exchange": "SSE"
+    },
+    "fields": "ts_code,trade_date,hold_vol,hold_ratio",
+    "doc_id": 559,
+    "note": "沪市达到披露门槛的境外投资者持股（示例未实测）"
+  },
+  "tender_offer": {
+    "params": {
+      "trade_date": "20261216"
+    },
+    "fields": "ts_code,trade_date,offer_code,biz_type,today_share",
+    "doc_id": 560,
+    "note": "单日要约收购进展（示例未实测）"
+  }
+}

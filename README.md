@@ -1,5 +1,7 @@
 # Claude Trading Skills
 
+**A 股本地版** · [第三轮改造与收敛标准](docs/internal/china-desk-v3.md) · [第二轮记录（已暂停）](docs/internal/cases/desk-v2-acceptance.md) · [研究方案](docs/internal/china-market-research.md) · [中文技能](.agents/skills/cn-market-snapshot/SKILL.md)
+
 <p align="center">
 <a href="https://www.star-history.com/tradermonty/claude-trading-skills"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=tradermonty/claude-trading-skills&type=rank&theme=dark" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=tradermonty/claude-trading-skills&type=rank" /></picture></a>
 <a href="https://www.star-history.com/tradermonty/claude-trading-skills"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=tradermonty/claude-trading-skills&type=trending&theme=dark" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=tradermonty/claude-trading-skills&type=trending" /></picture></a>

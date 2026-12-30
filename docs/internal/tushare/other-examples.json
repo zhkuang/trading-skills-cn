@@ -1,0 +1,313 @@
+{
+  "hk_basic": {
+    "params": {
+      "ts_code": "00700.HK"
+    },
+    "fields": "ts_code,name,list_date,trade_unit",
+    "doc_id": 191,
+    "note": "2000 积分。核对港股五位代码及每手股数。"
+  },
+  "hk_tradecal": {
+    "params": {
+      "start_date": "20260930",
+      "end_date": "20260930"
+    },
+    "fields": "cal_date,is_open,pretrade_date",
+    "doc_id": 250,
+    "note": "2000 积分。按港股交易日历判断是否开市。"
+  },
+  "hk_daily": {
+    "params": {
+      "ts_code": "00700.HK",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,pct_chg",
+    "doc_id": 192,
+    "note": "独立的港股历史日线。未复权，单次 5000 行。"
+  },
+  "hk_daily_adj": {
+    "params": {
+      "ts_code": "00700.HK",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,adj_factor,pct_change",
+    "doc_id": 339,
+    "note": "独立的港股历史日线。核对复权因子与 pct_change 字段，单次 6000 行。"
+  },
+  "hk_mins": {
+    "params": {
+      "ts_code": "00700.HK",
+      "freq": "1min",
+      "start_date": "2024-07-25 09:30:00",
+      "end_date": "2024-07-25 09:35:00"
+    },
+    "fields": "ts_code,trade_time,close,vol",
+    "doc_id": 304,
+    "note": "港股历史分钟需单独授权。"
+  },
+  "rt_hk_k": {
+    "params": {
+      "ts_code": "00700.HK"
+    },
+    "fields": "ts_code,open,high,low,close",
+    "doc_id": 383,
+    "note": "港股实时日线需单独授权。只查当前快照，不传历史日期。"
+  },
+  "hk_income": {
+    "params": {
+      "ts_code": "00700.HK",
+      "period": "20241231"
+    },
+    "fields": "ts_code,end_date,ind_name,ind_value",
+    "doc_id": 389,
+    "note": "港股财报需单独授权。按单个证券和报告期查询。"
+  },
+  "us_basic": {
+    "params": {
+      "ts_code": "AAPL"
+    },
+    "fields": "ts_code,name,exchange,list_status,list_date",
+    "doc_id": 252,
+    "note": "120 积分可试用，5000 积分正式权限。美国股票代码可能复用。"
+  },
+  "us_daily": {
+    "params": {
+      "ts_code": "AAPL",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,pct_change,pe,pb",
+    "doc_id": 254,
+    "note": "独立的美股历史日线。按接口页 6000 行规划，估值字段次日更新。"
+  },
+  "us_income": {
+    "params": {
+      "ts_code": "MSFT",
+      "period": "20240630"
+    },
+    "fields": "ts_code,end_date,ind_name,ind_value,report_type",
+    "doc_id": 394,
+    "note": "美股财报需单独授权。按财年截止日选报告期，覆盖部分公司。"
+  },
+  "us_etf_daily": {
+    "params": {
+      "ts_code": "SPY",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,vol",
+    "doc_id": 506,
+    "note": "归入美股历史日线独立权限，单次 6000 行。"
+  },
+  "us_fut_cot_tff": {
+    "params": {
+      "pub_date": "20260925",
+      "exchange": "CME"
+    },
+    "fields": "ts_code,pub_date,report_date,report_type,trader_type,long_pos,short_pos",
+    "doc_id": 558,
+    "note": "归入美股历史日线独立权限。按周五发布日期查，报告日另列。"
+  },
+  "index_global": {
+    "params": {
+      "ts_code": "SPX",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,pct_chg",
+    "doc_id": 211,
+    "note": "6000 积分。国际指数使用官方指数代码。"
+  },
+  "fx_daily": {
+    "params": {
+      "ts_code": "USDCNH.FXCM",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,bid_close,ask_close",
+    "doc_id": 179,
+    "note": "2000 积分。离岸汇率按买卖报价区分。"
+  },
+  "fx_midrate": {
+    "params": {
+      "trade_date": "20260930"
+    },
+    "fields": "trade_date,ts_code,mid_rate",
+    "doc_id": 517,
+    "note": "2000 积分。取单日人民币中间价各币种。"
+  },
+  "fut_mapping": {
+    "params": {
+      "ts_code": "TF.CFX",
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,mapping_ts_code",
+    "doc_id": 189,
+    "note": "2000 积分。按交易日解析主力对应的月合约。"
+  },
+  "fut_daily": {
+    "params": {
+      "ts_code": "CU2409.SHF",
+      "trade_date": "20240725"
+    },
+    "fields": "ts_code,trade_date,close,settle,vol,oi",
+    "doc_id": 138,
+    "note": "2000 积分。按具体月份合约取收盘价、结算价和持仓量。"
+  },
+  "ft_mins": {
+    "params": {
+      "ts_code": "CU2409.SHF",
+      "freq": "1min",
+      "start_date": "2024-07-25 09:00:00",
+      "end_date": "2024-07-25 09:05:00"
+    },
+    "fields": "ts_code,trade_time,close,vol,oi",
+    "doc_id": 313,
+    "note": "期货历史分钟需单独授权。时间窗按具体合约交易时段选取。"
+  },
+  "opt_basic": {
+    "params": {
+      "ts_code": "10007976.SH"
+    },
+    "fields": "ts_code,name,call_put,exercise_price,list_date,delist_date",
+    "doc_id": 158,
+    "note": "5000 积分。先确认合约存续期。"
+  },
+  "opt_daily": {
+    "params": {
+      "ts_code": "10007976.SH",
+      "trade_date": "20240927"
+    },
+    "fields": "ts_code,trade_date,close,settle,oi",
+    "doc_id": 159,
+    "note": "2000 积分。沿用官方期权分钟文档的合约与交易日。"
+  },
+  "opt_mins": {
+    "params": {
+      "ts_code": "10007976.SH",
+      "freq": "1min",
+      "start_date": "2024-09-27 09:30:00",
+      "end_date": "2024-09-27 09:35:00"
+    },
+    "fields": "ts_code,trade_time,close,vol,oi",
+    "doc_id": 341,
+    "note": "期权历史分钟需单独授权。沿用接口示例的合约和日期。"
+  },
+  "opt_factor": {
+    "params": {
+      "ts_code": "10007976.SH",
+      "trade_date": "20240927"
+    },
+    "fields": "ts_code,trade_date,delta,gamma,theta,vega,rho",
+    "doc_id": 543,
+    "note": "6000 积分。沪深期权风险指标，单次 6000 行。"
+  },
+  "yc_cb": {
+    "params": {
+      "ts_code": "1001.CB",
+      "curve_type": "0",
+      "curve_term": 10,
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,curve_type,curve_term,yield",
+    "doc_id": 201,
+    "note": "独立授权。10 年期中债国债到期收益率，期限为数值。"
+  },
+  "sge_daily": {
+    "params": {
+      "trade_date": "20260930"
+    },
+    "fields": "ts_code,trade_date,close,vol",
+    "doc_id": 285,
+    "note": "2000 积分。上金所按交易日查询，包含前一夜盘，量额为双向计量。"
+  },
+  "shibor": {
+    "params": {
+      "date": "20260930"
+    },
+    "fields": "date,on,1w,3m",
+    "doc_id": 149,
+    "note": "接口页标 120 积分。日期参数为 date。"
+  },
+  "cn_gdp": {
+    "params": {
+      "q": "2026Q3"
+    },
+    "fields": "quarter,gdp,gdp_yoy",
+    "doc_id": 227,
+    "note": "600 积分。q 为统计季度，不能据此推定公布时间。"
+  },
+  "cn_cpi": {
+    "params": {
+      "m": "202609"
+    },
+    "fields": "month,nt_val,nt_yoy,nt_mom",
+    "doc_id": 228,
+    "note": "600 积分。按输入表使用 m，区间使用 start_m 和 end_m。"
+  },
+  "cn_m": {
+    "params": {
+      "m": "202609"
+    },
+    "fields": "month,m0,m1,m2,m2_yoy",
+    "doc_id": 242,
+    "note": "600 积分。查询统计月份的货币供应量。"
+  },
+  "cn_pmi": {
+    "params": {
+      "m": "202609"
+    },
+    "fields": "month,pmi010000,pmi010400",
+    "doc_id": 325,
+    "note": "5000 积分。以字段表核对 PMI 分项。"
+  },
+  "cn_schedule": {
+    "params": {
+      "m": "202609"
+    },
+    "fields": "month,publish_date,title,issuing_org,data_api",
+    "doc_id": 461,
+    "note": "2000 积分。m 为发布日程月份，须另核实际发布时刻。"
+  },
+  "us_tycr": {
+    "params": {
+      "date": "20260930"
+    },
+    "fields": "date,y2,y10,y30",
+    "doc_id": 219,
+    "note": "接口页标 120 积分。美国国债日收益率曲线。"
+  },
+  "news": {
+    "params": {
+      "src": "cls",
+      "start_date": "2024-07-25 09:30:00",
+      "end_date": "2024-07-25 09:35:00"
+    },
+    "fields": "datetime,title,channels",
+    "doc_id": 143,
+    "note": "新闻资讯需单独授权。快讯用来源标识，标题可能为空，示例不请求正文。"
+  },
+  "npr": {
+    "params": {
+      "start_date": "2024-07-25 00:00:00",
+      "end_date": "2024-07-25 23:59:59"
+    },
+    "fields": "pubtime,title,puborg,pcode,url",
+    "doc_id": 406,
+    "note": "政策法规库需单独授权。仅查单日元数据。"
+  },
+  "monetary_policy": {
+    "params": {
+      "start_date": "20240701",
+      "end_date": "20240930"
+    },
+    "fields": "pub_date,title,url,pdf_url",
+    "doc_id": 465,
+    "note": "央行货币政策执行报告需单独授权。筛选发布日期，不取正文或下载文件。"
+  },
+  "research_report": {
+    "params": {
+      "trade_date": "20240725",
+      "ts_code": "600000.SH"
+    },
+    "fields": "trade_date,ts_code,title,inst_csname",
+    "doc_id": 415,
+    "note": "券商研报需单独授权。按股票和交易日筛选，可能无匹配报告。"
+  }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机会发现 · 盘后双路径复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b3540;background:#f3f3ed;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,94%);margin:30px auto}h1{font-size:clamp(24px,4vw,35px);margin:2px 0}h2{font-size:19px;margin:0 0 7px}
+small,b,a{color:#12675f}small{letter-spacing:.12em;font-weight:bold}p{margin:6px 0}b{margin-right:8px}
+header,nav,.bar{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap}
+nav{margin:16px 0}nav button{flex:1;white-space:nowrap}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #cad7d6;border-radius:7px;padding:7px 12px;cursor:pointer}
+button[aria-current=true],#reveal{color:white;background:#135851}button:hover{border-color:#135851}
+section,article,details{background:white;padding:18px 20px;border:1px solid #d8dfd9;border-radius:12px;min-width:0;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.muted,footer{font-size:14px;color:#516771}
+#priority{background:#e6f2eb;border-color:#c0d9cd}#result{border-top:4px solid #bc8343}
+summary{cursor:pointer;font-weight:600}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:14px}th,td{border-bottom:1px solid #dfe6e2;padding:7px}th{color:#4c686d}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto}#sources a{margin-right:10px}
+@media(max-width:700px){main{margin:14px auto}section,article,details{padding:14px}.grid{grid-template-columns:1fr;gap:0}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}button{padding:7px 6px}select{max-width:100%}}
+</style>
+<main>
+<header><div><small>中国市场研究　/　06</small><h1>哪条线索先出现？</h1></div><select id="range" aria-label="时间窗"></select></header>
+<div class="muted">每天最多保留两个行业。相同行业五个交易日内只入选一次，期间新增的证据仍会显示。</div>
+<nav id="dates"></nav>
+<section id="priority"><div class="bar"><h2 id="focus"></h2><button id="reveal">揭晓后续表现</button></div><p id="opinion"></p><div id="changes"></div></section>
+<section><div class="bar"><h2 id="today"></h2><b id="chosen"></b></div><div id="picks" class="scroll"></div><p class="muted">市场条件要求近五日上涨且跑赢沪深 300，上一交易日未满足，成交占比高于此前五日均值。占比和超额用百分点表示。</p></section>
+<div class="grid"><article><small>01　市场独立扫描</small><h2 id="market"></h2><p id="scope"></p><div id="screen"></div><div id="bench" class="muted"></div></article>
+<article><small>02　信息独立提名</small><h2 id="info"></h2><p id="note"></p><div id="leads"></div><div id="sources" class="muted"></div></article></div>
+<section id="result" hidden><h2>当日候选 · 次日开盘至第五日收盘</h2>
+<div id="future" class="scroll"></div><p id="missed"></p>
+<h2>当前窗口 · 三条路径</h2><div id="totals" class="scroll"></div><p id="timing"></p><p id="gap"></p>
+<p class="muted">超额为相对沪深 300 的百分点差。每日两席等权，空位保留基准。行业上涨且超额至少 3 个百分点计达标，同一行业自首个达标日起五个交易日合为一段。最低变化按五个收盘相对次日开盘计算。</p></section>
+<details><summary>全部 31 个行业</summary><div class="scroll" id="all"></div></details>
+<footer>按历史公开日期重建 · 资料来自本地行情快照和央视网节目目录 · 研究观察不等于 ETF 可以成交或账户允许新增风险</footer>
+</main>
+<script type="application/json" id="payload">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),{days,audit}=JSON.parse($("payload").textContent),arms={market:"市场",info:"信息",both:"合并"};
+const date=d=>d.slice(0,4)+"-"+d.slice(4,6)+"-"+d.slice(6),fmt=x=>x==null?"未知":(x>0?"+":"")+x.toFixed(2);
+const list=a=>a.join("、")||"无";
+function add(e,tag,v){const n=document.createElement(tag);if(v!=null)n.textContent=v;e.append(n);return n}
+function line(id,k,v){const p=add($(id),"p");add(p,"b",k);p.append(v)}
+function table(id,headers,rows){$(id).replaceChildren();const t=add($(id),"table");[headers,...rows].forEach((row,i)=>{const tr=add(t,"tr");row.forEach(c=>add(tr,i?"td":"th",c))})}
+function names(p,n){return Object.keys(arms).filter(a=>p[a].includes(n)).map(k=>arms[k]).join(" / ")||"未选"}
+function show(d){
+ $("result").hidden=true;$("reveal").textContent="揭晓后续表现";document.querySelector("details").open=false;
+ const r=days.find(x=>x.day===d),f=r.frame,p=r.picks,w=audit.windows[r.window-1],all=f.ranking;
+ Array.from($("dates").children).forEach((b,i)=>b.setAttribute("aria-current",String(w.dates[i]===d)));
+ for(let id of ["changes","leads","sources","screen"])$(id).replaceChildren();
+ $("focus").textContent="优先复核　"+(r.comment.watch||"无新增");$("opinion").textContent=r.comment.reason;
+ for(let u of audit.updates[d])line("changes",u.new?"交叉入选":"更新观察",u.name+" · "+u.event+"　信息 "+date(u.info)+"，市场 "+date(u.market));
+ $("today").textContent=date(d)+"　收盘";$("chosen").textContent="合并观察　"+list(p.both);
+ const candidates=all.filter(x=>names(p,x.name)!=="未选"||p.cross.includes(x.name));
+ for(let [id,items] of [["picks",candidates],["all",all]])table(id,["行业","入选路径","排名","近五日","当日","五日超额","成交占比变化"],items.map(x=>[x.name,names(p,x.name),x.rank,fmt(x.return_5d)+"%",fmt(x.daily_pct)+"%",fmt(x.excess_pp),fmt(x.shift_pp)]));
+ $("market").textContent=list(p.market);$("scope").textContent="当日上涨 "+f.up+" / 31　近五日上涨且跑赢 "+f.count+" / 31";
+ line("screen","新满足",list(all.filter(x=>x.new).map(x=>x.name)));
+ line("screen","占比同步提升",f.complete?list(all.filter(x=>x.candidate).map(x=>x.name)):"资料不足");
+ $("bench").textContent=["000300.SH","000905.SH","000852.SH"].map((k,i)=>["沪深 300","中证 500","中证 1000"][i]+" "+fmt(f.benchmarks[k])+"%").join(" ｜ ");
+ $("info").textContent=list(p.info);$("note").textContent=r.note;
+ for(let e of r.leads){line("leads",e.event+" · "+e.industry+(p.info.includes(e.industry)?"":"（仅更新）"),e.why);line("leads","反证",e.against);line("leads","待查",e.verify)}
+ $("sources").textContent=r.missing.length?"缺页 "+list(r.missing)+"　":"节目目录　";
+ for(let [k,v] of Object.entries(r.sources)){let a=add($("sources"),"a",date(k));a.href=v;a.target="_blank";a.rel="noopener"}
+ const paths=audit.outcomes[d];
+ table("future",["行业","入选路径","行业涨跌","超额","最低变化","达标"],candidates.map(x=>{let t=paths[x.name];return [x.name,names(p,x.name),fmt(t.open_return)+"%",fmt(t.open_excess),fmt(t.worst_close)+"%",t.hit?"是":"否"]}));
+ $("missed").textContent="当日达标但未进入合并名单　"+list(Object.keys(paths).filter(k=>paths[k].hit&&!p.both.includes(k)));
+ table("totals",["路径","完整日","提名","空日","每日均值","达标提名","误报","捕获段","漏报段","曾跌 3%"],Object.keys(arms).map(k=>{let t=w.totals[k];return [arms[k],t.complete,t.n,t.empty,fmt(t.active),t.hit,t.false,t.captured??"未知",t.missed??"未知",t.losses]}));
+ $("timing").textContent="两线都提名过　"+list(w.timeline.filter(t=>t.lead!=null).map(t=>t.name+(t.lead===0?"同日":(t.lead>0?"信息早":"市场早")+Math.abs(t.lead)+"日")));
+ const c=audit.comparison;$("gap").textContent=c?"全样本合并减市场，日均 "+fmt(c.gap)+"。去掉贡献最大日 "+date(c.best)+" 后为 "+fmt(c.without)+"。":"来源覆盖不足，未计全样本差值。";
+}
+function range(i){const w=audit.windows[i];$("dates").replaceChildren();w.dates.forEach(d=>add($("dates"),"button",date(d).slice(5)).onclick=()=>show(d));show(w.dates[0])}
+audit.windows.forEach((w,i)=>add($("range"),"option",date(w.dates[0])+" 至 "+date(w.dates.at(-1))).value=i);
+$("range").onchange=e=>range(Number(e.target.value));$("reveal").onclick=()=>{let n=$("result");n.hidden=!n.hidden;$("reveal").textContent=n.hidden?"揭晓后续表现":"隐藏后续表现";if(!n.hidden)n.scrollIntoView()};range(0);
+</script></html>
