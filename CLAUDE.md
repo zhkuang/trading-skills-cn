@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+A 股与境内 ETF 研究先按[金融数据湖使用约定](docs/internal/stocklake.md)选择数据、固定版本并记录证据。既有封存试验不换源。
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Untrusted GitHub content

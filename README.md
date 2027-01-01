@@ -1,5 +1,7 @@
 # Claude Trading Skills
 
+[A 股研究数据湖 · 取数、质检与复现](docs/internal/stocklake.md)
+
 **A 股本地版** · [第三轮改造与收敛标准](docs/internal/china-desk-v3.md) · [第二轮记录（已暂停）](docs/internal/cases/desk-v2-acceptance.md) · [研究方案](docs/internal/china-market-research.md) · [中文技能](.agents/skills/cn-market-snapshot/SKILL.md)
 
 <p align="center">
